@@ -1,0 +1,318 @@
+.home {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #e3e5ce;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+}
+
+.srOnly {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.desktopHome {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #e5e7d3;
+}
+
+.desktopStage {
+  --scene-ratio: 1.779;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, calc(100vh * var(--scene-ratio)));
+  height: max(100vh, calc(100vw / var(--scene-ratio)));
+  transform: translate(-50%, -50%);
+}
+
+.referenceImage {
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.desktopHotspot {
+  position: absolute;
+  z-index: 2;
+  top: 34.4%;
+  width: 26.9%;
+  height: 55.8%;
+  border: 1px solid transparent;
+  border-radius: 11.5% / 10%;
+  outline: 0;
+  cursor: pointer;
+  transition:
+    background-color 280ms ease,
+    border-color 280ms ease,
+    box-shadow 320ms ease,
+    transform 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  animation: cardReveal 720ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.workHotspot { left: 21.45%; }
+.lifeHotspot { left: 52.15%; animation-delay: 90ms; }
+
+.desktopHotspot:hover,
+.desktopHotspot:focus-visible {
+  border-color: rgba(255, 255, 245, 0.62);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: 0 24px 60px rgba(50, 72, 29, 0.2), inset 0 0 34px rgba(255, 255, 239, 0.07);
+  transform: translateY(-0.6%);
+}
+
+.workHotspot:focus-visible {
+  outline: 3px solid rgba(224, 242, 160, 0.88);
+  outline-offset: 4px;
+}
+
+.lifeHotspot:focus-visible {
+  outline: 3px solid rgba(167, 137, 41, 0.74);
+  outline-offset: 4px;
+}
+
+.mobileHome { display: none; }
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(1.4%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+  .home {
+    min-height: 100svh;
+    overflow-y: auto;
+    color: #294633;
+    background: #e8ead9;
+  }
+
+  .desktopHome { display: none; }
+
+  .mobileHome {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    overflow: hidden;
+    padding:
+      max(42px, env(safe-area-inset-top))
+      max(22px, env(safe-area-inset-right))
+      max(30px, env(safe-area-inset-bottom))
+      max(22px, env(safe-area-inset-left));
+    background-image: var(--reference-image);
+    background-position: center;
+    background-size: cover;
+  }
+
+  .mobileHome::before {
+    position: absolute;
+    z-index: -2;
+    inset: -28px;
+    content: "";
+    background: inherit;
+    filter: blur(17px) saturate(0.82);
+    transform: scale(1.12);
+  }
+
+  .mobileWash {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      radial-gradient(circle at 58% 8%, rgba(255, 255, 245, 0.77), transparent 32%),
+      linear-gradient(180deg, rgba(239, 241, 218, 0.76), rgba(222, 230, 198, 0.68) 48%, rgba(205, 218, 178, 0.76));
+    backdrop-filter: blur(7px);
+  }
+
+  .mobileHeader {
+    text-align: center;
+    animation: mobileReveal 680ms ease both;
+  }
+
+  .mobileHeader h2 {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-end;
+    margin: 0;
+    color: #284831;
+    font-size: clamp(43px, 13vw, 58px);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-shadow: 0 3px 20px rgba(255, 255, 237, 0.78);
+  }
+
+  .mobileHeader h2 svg {
+    margin: 0 0 4px -17px;
+    color: #779b32;
+    transform: rotate(-16deg);
+  }
+
+  .mobileHeader p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin: 16px 0 0;
+    color: rgba(58, 82, 61, 0.64);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+  }
+
+  .mobileHeader p span {
+    width: 20px;
+    height: 1px;
+    background: rgba(72, 99, 66, 0.37);
+  }
+
+  .mobileCards {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    gap: 15px;
+    width: min(100%, 430px);
+    margin: 28px auto 0;
+  }
+
+  .mobileCard {
+    position: relative;
+    display: grid;
+    grid-template-columns: 104px 1fr 42px;
+    align-items: center;
+    gap: 14px;
+    min-height: 190px;
+    overflow: hidden;
+    padding: 22px 20px;
+    border: 1px solid rgba(255, 255, 244, 0.72);
+    border-radius: 34px;
+    text-decoration: none;
+    box-shadow: 0 18px 42px rgba(51, 74, 35, 0.17), inset 0 1px rgba(255, 255, 255, 0.6);
+    transition: transform 260ms ease, box-shadow 260ms ease;
+    animation: mobileReveal 720ms 100ms ease both;
+  }
+
+  .mobileCard:active { transform: scale(0.985); }
+
+  .mobileWorkCard {
+    color: #f5f5df;
+    background:
+      radial-gradient(circle at 20% 12%, rgba(203, 223, 138, 0.35), transparent 36%),
+      linear-gradient(145deg, rgba(64, 103, 58, 0.97), rgba(31, 78, 49, 0.98));
+  }
+
+  .mobileLifeCard {
+    color: #274830;
+    background:
+      radial-gradient(circle at 84% 12%, rgba(255, 255, 255, 0.88), transparent 36%),
+      linear-gradient(145deg, rgba(255, 255, 246, 0.96), rgba(239, 239, 198, 0.96));
+    animation-delay: 180ms;
+  }
+
+  .mobileVisual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.83;
+  }
+
+  .mobileVisual i {
+    position: absolute;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.34;
+  }
+
+  .orbitOne { width: 70px; height: 70px; }
+  .orbitTwo { width: 126px; height: 38px; transform: rotate(-22deg); }
+  .lifeHalo { width: 72px; height: 72px; box-shadow: 0 0 0 15px rgba(130, 151, 59, 0.08); }
+
+  .mobileCopy {
+    display: grid;
+    gap: 8px;
+  }
+
+  .mobileCopy strong {
+    font-size: clamp(35px, 10vw, 47px);
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    line-height: 1;
+  }
+
+  .mobileCopy small {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    opacity: 0.68;
+    white-space: nowrap;
+  }
+
+  .mobileArrow {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.65;
+  }
+
+  .mobileCard:focus-visible {
+    outline: 3px solid #829e3f;
+    outline-offset: 4px;
+  }
+
+  @keyframes mobileReveal {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (max-width: 390px) {
+  .mobileHome { padding-inline: 16px; }
+  .mobileCards { gap: 12px; margin-top: 22px; }
+  .mobileCard {
+    grid-template-columns: 82px minmax(0, 1fr) 36px;
+    min-height: 174px;
+    gap: 11px;
+    padding: 18px 16px;
+    border-radius: 29px;
+  }
+  .mobileVisual { width: 80px; height: 80px; }
+  .orbitOne { width: 56px; height: 56px; }
+  .orbitTwo { width: 96px; height: 31px; }
+  .lifeHalo { width: 57px; height: 57px; }
+  .mobileCopy strong { font-size: 35px; }
+  .mobileCopy small { font-size: 9px; }
+  .mobileArrow { width: 34px; height: 34px; }
+}
+
+@media (max-height: 730px) and (max-width: 720px) {
+  .mobileHome { padding-top: 25px; }
+  .mobileHeader h2 { font-size: 40px; }
+  .mobileHeader p { margin-top: 10px; }
+  .mobileCards { margin-top: 15px; gap: 10px; }
+  .mobileCard { min-height: 150px; }
+  .mobileVisual { width: 72px; height: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktopHotspot,
+  .mobileHeader,
+  .mobileCard {
+    animation: none;
+    transition-duration: 0.01ms;
+  }
+}

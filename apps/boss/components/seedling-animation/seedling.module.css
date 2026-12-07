@@ -1,0 +1,363 @@
+.seedlingPet {
+  bottom: -26px;
+  filter: drop-shadow(0 13px 16px rgba(51, 83, 43, 0.16));
+  height: 212.11px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 258px;
+  z-index: 2;
+}
+
+.artworkButton {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: block;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  touch-action: manipulation;
+  width: 100%;
+  z-index: 3;
+}
+
+.artworkButton:focus-visible {
+  border-radius: 12px;
+  outline: 2px solid rgba(72, 137, 55, 0.78);
+  outline-offset: -2px;
+}
+
+.artworkButton:disabled {
+  cursor: default;
+}
+
+.artworkSvg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.plantGroup {
+  transform-box: view-box;
+  transform-origin: 346px 310px;
+}
+
+.leftLeafGroup,
+.rightLeafGroup {
+  transform-box: view-box;
+}
+
+.leftLeafGroup {
+  transform-origin: 343px 228px;
+}
+
+.rightLeafGroup {
+  transform-origin: 356px 226px;
+}
+
+.groundShadow {
+  background: radial-gradient(ellipse, rgba(45, 84, 42, 0.22), rgba(45, 84, 42, 0) 69%);
+  bottom: -1px;
+  height: 17px;
+  left: 13%;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transform: scaleX(0.9);
+  transition: opacity 220ms ease, transform 220ms ease;
+  width: 74%;
+  z-index: 1;
+}
+
+.seedlingPet[data-state="touched"] .groundShadow,
+.seedlingPet[data-state="happy"] .groundShadow {
+  opacity: 0.24;
+  transform: scaleX(0.78);
+}
+
+.seedlingPet[data-state="wet"] .groundShadow,
+.seedlingPet[data-state="watering"] .groundShadow {
+  opacity: 0.18;
+  transform: scaleX(0.96);
+}
+
+.wateringCan {
+  color: #4e8f43;
+  height: 48px;
+  pointer-events: none;
+  position: absolute;
+  right: -23px;
+  top: -18px;
+  transform-origin: 68% 70%;
+  width: 58px;
+  z-index: 8;
+}
+
+.wateringCan svg {
+  fill: rgba(235, 246, 227, 0.96);
+  filter: drop-shadow(0 7px 9px rgba(52, 91, 46, 0.16));
+  height: 100%;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  width: 100%;
+}
+
+.effectsLayer {
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+  z-index: 7;
+}
+
+.waterStream {
+  animation: waterStreamPulse 1.05s ease-in-out both;
+  background: linear-gradient(180deg, rgba(126, 210, 246, 0.9), rgba(86, 181, 229, 0.34));
+  border-radius: 999px;
+  height: 63px;
+  position: absolute;
+  right: 36px;
+  top: 14px;
+  transform: rotate(17deg);
+  transform-origin: top;
+  width: 4px;
+}
+
+.fallingDrops i,
+.shakenDrops i,
+.leafBeads i {
+  background: radial-gradient(circle at 34% 30%, #e7f8ff 0 21%, #75c7ef 48%, #3c9ed2 100%);
+  border-radius: 60% 42% 62% 43%;
+  display: block;
+  position: absolute;
+}
+
+.fallingDrops i {
+  animation: fallingDrop 0.78s ease-in calc(var(--drop-index) * 0.11s) both;
+  height: 5px;
+  right: calc(31px + var(--drop-index) * 3px);
+  top: 34px;
+  width: 4px;
+}
+
+.fallingDrops i:nth-child(even) {
+  height: 7px;
+  right: calc(35px + var(--drop-index) * 2px);
+  width: 6px;
+}
+
+.leafBeads i {
+  height: 5px;
+  opacity: 0.9;
+  width: 5px;
+}
+
+.leafBeads i:nth-child(1) {
+  left: 50px;
+  top: 37px;
+}
+
+.leafBeads i:nth-child(2) {
+  left: 82px;
+  top: 49px;
+}
+
+.leafBeads i:nth-child(3) {
+  right: 48px;
+  top: 38px;
+}
+
+.leafBeads i:nth-child(4) {
+  right: 77px;
+  top: 56px;
+}
+
+.leafBeadsShaking i {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.shakenDrops i {
+  animation: shakeDrop 0.58s ease-out calc(var(--shake-index) * 0.035s) both;
+  height: 5px;
+  left: 50%;
+  top: 48px;
+  width: 4px;
+}
+
+.shakenDrops i:nth-child(even) {
+  height: 7px;
+  width: 6px;
+}
+
+.wetSoilOverlay {
+  background: radial-gradient(ellipse, rgba(39, 91, 63, 0.24), rgba(39, 91, 63, 0) 68%);
+  bottom: 2px;
+  height: 38px;
+  left: 7%;
+  opacity: 0;
+  position: absolute;
+  transform: scale(0.82);
+  transition: opacity 280ms ease, transform 300ms ease;
+  width: 86%;
+  z-index: 4;
+}
+
+.wetSoilOverlayVisible {
+  opacity: 0.5;
+  transform: scale(1);
+}
+
+.successHeart {
+  color: #70ad56;
+  font-size: 19px;
+  left: 50%;
+  position: absolute;
+  text-shadow: 0 5px 13px rgba(70, 133, 58, 0.24);
+  top: 27px;
+  z-index: 10;
+}
+
+.growthReward {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(91, 143, 73, 0.14);
+  border-radius: 999px;
+  box-shadow: 0 7px 18px rgba(54, 94, 49, 0.12);
+  color: #397a37;
+  font-size: 8px;
+  font-weight: 900;
+  left: 50%;
+  padding: 5px 8px;
+  position: absolute;
+  top: -7px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.successGlow {
+  animation: successGlow 0.7s ease-out both;
+  background: radial-gradient(circle, rgba(151, 207, 107, 0.32), rgba(151, 207, 107, 0) 67%);
+  border-radius: 50%;
+  height: 150px;
+  left: 50%;
+  position: absolute;
+  top: 51%;
+  transform: translate(-50%, -50%);
+  width: 150px;
+  z-index: 2;
+}
+
+.touchSpark {
+  background: #bfe88b;
+  border-radius: 100% 0 100% 0;
+  box-shadow: 0 0 10px rgba(157, 205, 103, 0.68);
+  height: 7px;
+  position: absolute;
+  width: 4px;
+  z-index: 9;
+}
+
+.touchSparkLeft {
+  left: 44px;
+  top: 31px;
+}
+
+.touchSparkRight {
+  right: 44px;
+  top: 31px;
+}
+
+.srStatus {
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  clip: rect(0, 0, 0, 0);
+}
+
+@keyframes waterStreamPulse {
+  0%,
+  100% {
+    opacity: 0;
+    transform: rotate(17deg) scaleY(0.12);
+  }
+  18%,
+  76% {
+    opacity: 0.9;
+    transform: rotate(17deg) scaleY(1);
+  }
+}
+
+@keyframes fallingDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) rotate(18deg) scale(0.7);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-18px, 64px, 0) rotate(18deg) scale(1);
+  }
+}
+
+@keyframes shakeDrop {
+  from {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(
+      calc((var(--shake-index) - 2) * 18px),
+      calc(-22px - var(--shake-index) * 3px),
+      0
+    ) scale(0.65);
+  }
+}
+
+@keyframes successGlow {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.65);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+@media (max-width: 560px) {
+  .seedlingPet {
+    height: 189.13px;
+    width: 230px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waterStream,
+  .fallingDrops i,
+  .shakenDrops i,
+  .successGlow {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+
+  .groundShadow,
+  .wetSoilOverlay {
+    transition-duration: 1ms;
+  }
+}

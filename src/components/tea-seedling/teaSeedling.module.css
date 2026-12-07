@@ -1,0 +1,313 @@
+.pet {
+  --seedling-ink: #315540;
+  --seedling-muted: #74847a;
+  --seedling-green: #547b46;
+  --seedling-green-deep: #315d42;
+  --seedling-cream: rgba(255, 253, 244, 0.78);
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  min-width: 0;
+}
+
+.stage {
+  position: relative;
+  width: min(100%, 520px);
+  height: 310px;
+  margin: -22px auto -14px;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 21% 11% 11%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 62% 30%, rgba(255, 240, 164, 0.36), transparent 26%),
+    radial-gradient(ellipse at 50% 76%, rgba(109, 153, 86, 0.13), transparent 58%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.touchTarget {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 44% 44% 34% 34%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touchTarget:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.touchTarget:focus-visible {
+  outline: 2px solid rgba(75, 119, 70, 0.7);
+  outline-offset: -14px;
+}
+
+.cropArtwork,
+.waterDrops {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cropArtwork {
+  transition: filter 0.75s ease;
+  will-change: transform, filter;
+}
+
+.pet[data-seedling-state="thirsty"] .cropArtwork {
+  filter: saturate(0.76) brightness(0.96);
+}
+
+.pet[data-seedling-state="sleeping"] .cropArtwork {
+  filter: saturate(0.72) brightness(0.82);
+}
+
+.wateringLayer {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wateringCan {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  width: 142px;
+  height: 112px;
+  overflow: visible;
+  transform-origin: 78% 62%;
+  filter: drop-shadow(0 12px 10px rgba(58, 70, 40, 0.16));
+  will-change: transform, opacity;
+}
+
+.waterDrops {
+  z-index: 7;
+}
+
+.touchSpark {
+  position: absolute;
+  z-index: 8;
+  top: 112px;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(98, 135, 64, 0.2));
+}
+
+.touchSparkLeft {
+  left: 25%;
+}
+
+.touchSparkRight {
+  right: 25%;
+}
+
+.successHalo {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 44px;
+  width: 190px;
+  height: 190px;
+  margin-left: -95px;
+  border: 1px solid rgba(129, 177, 86, 0.46);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(177, 210, 115, 0.13), transparent 66%);
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  z-index: 9;
+  top: 70px;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  filter: drop-shadow(0 5px 8px rgba(126, 73, 56, 0.14));
+  pointer-events: none;
+}
+
+.growthBadge {
+  position: absolute;
+  z-index: 9;
+  top: 94px;
+  left: 50%;
+  min-width: 84px;
+  margin-left: -42px;
+  padding: 6px 10px;
+  border: 1px solid rgba(86, 126, 68, 0.14);
+  border-radius: 999px;
+  color: #3d684b;
+  background: rgba(255, 253, 240, 0.9);
+  box-shadow: 0 8px 18px rgba(58, 83, 49, 0.1);
+  font-size: 9px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.status {
+  min-height: 18px;
+  margin: 0 12px 10px;
+  color: var(--seedling-muted);
+  font: 600 10px/1.6 var(--serif);
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 7px;
+  width: min(100%, 330px);
+  margin: 0 auto;
+}
+
+.controls button {
+  min-height: 42px;
+  border-radius: 14px;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  touch-action: manipulation;
+}
+
+.waterButton {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 13px;
+  border: 1px solid rgba(48, 95, 65, 0.14);
+  color: #fffdf4;
+  background: linear-gradient(135deg, #6d9558, #39664a);
+  box-shadow: 0 9px 20px rgba(48, 87, 57, 0.18);
+  cursor: pointer;
+}
+
+.waterButton span {
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.waterButton i {
+  color: rgba(255, 255, 242, 0.72);
+  font-size: 8px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.waterButton:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(48, 87, 57, 0.24);
+}
+
+.waterButton:disabled {
+  color: #7c8c81;
+  background: rgba(245, 244, 230, 0.72);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.waterButton:disabled i {
+  color: #9aa59d;
+}
+
+.soundButton {
+  display: grid;
+  flex: 0 0 42px;
+  place-items: center;
+  width: 42px;
+  padding: 0;
+  border: 1px solid rgba(55, 93, 65, 0.14);
+  color: var(--seedling-green-deep);
+  background: var(--seedling-cream);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.soundButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 17px rgba(47, 78, 54, 0.1);
+}
+
+.controls button:focus-visible {
+  outline: 2px solid rgba(71, 112, 70, 0.62);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .stage {
+    width: min(118%, 470px);
+    height: 292px;
+    margin: -16px 0 -12px 50%;
+    transform: translateX(-50%);
+  }
+
+  .wateringCan {
+    top: 22px;
+    right: 7px;
+    width: 126px;
+  }
+
+  .status {
+    font-size: 9px;
+  }
+
+  .controls {
+    width: min(100%, 306px);
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 390px) {
+  .stage {
+    width: 112%;
+    height: 275px;
+  }
+
+  .waterButton {
+    padding-inline: 11px;
+  }
+
+  .waterButton span {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cropArtwork,
+  .controls button {
+    transition-duration: 0.01ms;
+  }
+}

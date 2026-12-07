@@ -1,0 +1,45 @@
+{
+  "name": "xiaochaling-ai-workbench",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3004",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:e2e:customer:start": "node scripts/isolated-customer-loop.mjs start",
+    "test:e2e:customer:cleanup": "node scripts/isolated-customer-loop.mjs cleanup",
+    "test:e2e:artifacts:start": "node scripts/isolated-artifact-loop.mjs start",
+    "test:e2e:artifacts:cleanup": "node scripts/isolated-artifact-loop.mjs cleanup",
+    "test:build:isolated": "node scripts/isolated-build-check.mjs",
+    "content:daily": "node --experimental-strip-types scripts/run-daily-content.ts",
+    "restore:tea-growth-baseline": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/restore-tea-growth-baseline.ps1"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.2.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.6.3",
+    "lucide-react": "^0.468.0",
+    "next": "15.2.4",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "recharts": "^2.15.1",
+    "sharp": "0.33.5",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.2.4",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.2"
+  }
+}
